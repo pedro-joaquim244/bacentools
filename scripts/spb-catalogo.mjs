@@ -12,7 +12,7 @@ import * as XLSX from 'xlsx';
 const BCB = 'https://www.bcb.gov.br';
 const CAT = `${BCB}/content/estabilidadefinanceira/cedsfn/Catalogos`;
 const VERSOES = ['5.13', '5.12'];
-const DOMINIOS_ARQ = 'Dom20261218.xls';
+const DOMINIOS_ARQ = 'Dom20261224.xls';
 const ERROS_ARQ = 'Erros20260904.xls';
 /** Eventos da TED: no STR (Banco Central) e no SITRAF (Núclea), com as devoluções. */
 const EVENTOS = [

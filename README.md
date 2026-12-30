@@ -8,12 +8,12 @@ Consultas rápidas e simuladores do dia a dia de quem trabalha com pagamentos in
 
 ### 🔗 [bacentools.web.app](https://bacentools.web.app)
 
-**Versão 0.2.1** (22/12/2026) · [o que mudou](https://bacentools.web.app/novidades/)
+**Versão 0.2.3** (29/12/2026) · [o que mudou](https://bacentools.web.app/novidades/)
 
 [![CI](https://github.com/vieiraes/bacentools/actions/workflows/ci.yml/badge.svg)](https://github.com/vieiraes/bacentools/actions/workflows/ci.yml)
 [![Dados](https://github.com/vieiraes/bacentools/actions/workflows/dados.yml/badge.svg)](https://github.com/vieiraes/bacentools/actions/workflows/dados.yml)
 [![Licença](https://img.shields.io/badge/licença-Apache%202.0-0b4f9c)](LICENSE)
-![Testes](https://img.shields.io/badge/testes-311%20unit%20%2B%20196%20E2E-2e7d32)
+![Testes](https://img.shields.io/badge/testes-319%20unit%20%2B%20216%20E2E-2e7d32)
 [![Contribuições bem-vindas](https://img.shields.io/badge/contribuições-bem--vindas-2e7d32)](CONTRIBUTING.md#sua-primeira-contribuição)
 ![Acessibilidade](https://img.shields.io/badge/axe-WCAG%202.2%20AA-0b4f9c)
 ![Next.js](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs)
@@ -35,7 +35,8 @@ Consultas rápidas e simuladores do dia a dia de quem trabalha com pagamentos in
 | 🆔 | **[Decodificador de EndToEndId e UUID](https://bacentools.web.app/identificadores-pix/)** | Quem gerou um EndToEndId ou RtrId (nome da instituição pelo ISPB), quando (UTC e Brasília) e o que está fora do formato. Também lê UUID, inclusive a data do v7 | Catálogo do SPI 5.13.2 e RFC 9562 |
 | 🔗 | **[Links oficiais do Pix](https://bacentools.web.app/links-pix/)** | Regulamento, manuais (com a versão vigente), instruções normativas, catálogos, API Pix e API do DICT, agrupados por uso | Página "Normas sobre o Pix" do BCB |
 | 📅 | **[O que muda no Pix em 2027](https://bacentools.web.app/mudancas-pix/)** | As regras já publicadas e a data em que passam a valer (cobrança híbrida, crédito no Pix, UX 7.4, split tributário), com contagem de dias, e as mudanças recentes | Res. BCB 587, 597 e 603/2026 e manuais do Pix |
-| ✂️ | **[Split payment da Reforma Tributária](https://bacentools.web.app/split-payment/)** | Como a CBS e o IBS saem do pagamento entre empresas no Pix, na TED e no boleto: os dois modelos, a calculadora do valor segregado passo a passo (`R = mín((Vp ÷ Vt) × C ; C ; A)`, truncado no centavo) e o validador do bloco `<Tax>` da pacs.008 e da pain.013 | Manual de Operações do Split Payment 1.0.1 (RFB/CGIBS) e Catálogo do SPI 5.13.2 |
+| ⚖️ | **[Reforma Tributária](https://bacentools.web.app/reforma-tributaria/)** | A reforma em linguagem simples: linha do tempo interativa de 2026 a 2033, calculadora da CBS e do IBS de uma venda, créditos, notas fiscais e o que muda no Pix, na TED e no boleto | EC 132/2023, LC 214/2025, Receita Federal, CGIBS e Senado |
+| ✂️ | **[Split payment da Reforma Tributária](https://bacentools.web.app/split-payment/)** | Como a CBS e o IBS saem do pagamento entre empresas no Pix, na TED e no boleto: os dois modelos, a calculadora do valor segregado passo a passo (`R = mín((Vp ÷ Vt) × C ; C ; A)`, truncado no centavo) e o validador do bloco `<Tax>` da pacs.008 e da pain.013 | Manual de Operações do Split Payment 1.1.0 (RFB/CGIBS) e Catálogo do SPI 5.13.2 |
 | 🪪 | **[Gerador e validador de CNPJ alfanumérico](https://bacentools.web.app/cnpj-alfanumerico/)** | Gera CNPJs válidos para teste (alfanuméricos ou numéricos) e valida qualquer CNPJ, com o cálculo do DV passo a passo | IN RFB nº 2.229/2024 |
 | 💧 | **[Simulador de fichas do DICT](https://bacentools.web.app/simulador-dict/)** | O *token bucket* das consultas de chave Pix: 200, 400, 404, 429, reposição e devolução por pagamento | Especificação da API do DICT 2.13.0 |
 
@@ -127,6 +128,7 @@ src/
 └── lib/
     ├── domain/             regras puras, sem React: token bucket do DICT, busca, formatos
     ├── split.ts            split payment: valor segregado e conferência do bloco Tax
+    ├── reforma.ts         Reforma Tributária: linha do tempo, tratamentos e conta da nota
     ├── cnpj.ts             CNPJ alfanumérico: DV, gerador e validador
     ├── mudancas.ts         o que muda no Pix (datas e fontes oficiais)
     ├── novidades.ts        changelog do site (a versão do topo é a do package.json)

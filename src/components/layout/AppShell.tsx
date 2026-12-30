@@ -26,7 +26,11 @@ import { BotaoPreferenciasCookies } from '@/components/Analytics';
 import { ToolIcon } from '@/components/ToolIcon';
 import { VersionBadge } from '@/components/layout/VersionBadge';
 import { CRIADOR, SITE, TOOLS, secaoDe, type Tool } from '@/lib/tools';
+import BalanceIcon from '@mui/icons-material/Balance';
 import SyncAltIcon from '@mui/icons-material/SyncAlt';
+
+// Entre 1200 e 1400 px os itens só cabem na barra sem os ícones
+const ICONE_BARRA = { mr: 0.5, '@media (max-width: 1399.95px)': { display: 'none' } };
 
 /** Menu suspenso da barra do topo ("Ferramentas" do Pix, "SPB e TED"). */
 function NavDropdown({ id, label, icon, items, isActive }: { id: string; label: string; icon: ReactNode; items: Tool[]; isActive: (p: string) => boolean }) {
@@ -42,7 +46,7 @@ function NavDropdown({ id, label, icon, items, isActive }: { id: string; label: 
         onClick={(e: MouseEvent<HTMLElement>) => setEl(e.currentTarget)}
         startIcon={icon}
         endIcon={<ExpandMoreIcon />}
-        sx={{ whiteSpace: 'nowrap', px: 0.75, '& .MuiButton-startIcon': { mr: 0.5 }, borderBottom: '2px solid', borderColor: items.some((t) => isActive(t.path)) ? 'currentColor' : 'transparent', borderRadius: 0 }}
+        sx={{ whiteSpace: 'nowrap', px: 0.75, '& .MuiButton-startIcon': ICONE_BARRA, borderBottom: '2px solid', borderColor: items.some((t) => isActive(t.path)) ? 'currentColor' : 'transparent', borderRadius: 0 }}
       >
         {label}
       </Button>
@@ -64,6 +68,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const pix = TOOLS.filter((t) => secaoDe(t) === 'pix');
   const principais = pix.filter((t) => !t.menu);
   const avulsas = pix.filter((t) => t.menu);
+  const reforma = TOOLS.filter((t) => secaoDe(t) === 'reforma');
   const spb = TOOLS.filter((t) => secaoDe(t) === 'spb');
   const pathname = usePathname() ?? '/';
   const isActive = (p: string) => pathname === p || pathname === p.replace(/\/$/, '');
@@ -90,12 +95,13 @@ export function AppShell({ children }: { children: ReactNode }) {
                 color="inherit"
                 aria-current={isActive(t.path) ? 'page' : undefined}
                 startIcon={<ToolIcon icon={t.icon} fontSize="small" />}
-                sx={{ whiteSpace: 'nowrap', px: 0.75, '& .MuiButton-startIcon': { mr: 0.5 }, borderBottom: '2px solid', borderColor: isActive(t.path) ? 'currentColor' : 'transparent', borderRadius: 0 }}
+                sx={{ whiteSpace: 'nowrap', px: 0.75, '& .MuiButton-startIcon': ICONE_BARRA, borderBottom: '2px solid', borderColor: isActive(t.path) ? 'currentColor' : 'transparent', borderRadius: 0 }}
               >
                 {t.short}
               </Button>
             ))}
             <NavDropdown id="ferramentas" label="Ferramentas" icon={<HandymanIcon fontSize="small" />} items={avulsas} isActive={isActive} />
+            <NavDropdown id="reforma" label="Reforma Tributária" icon={<BalanceIcon fontSize="small" />} items={reforma} isActive={isActive} />
             <NavDropdown id="spb" label="SPB e TED" icon={<SyncAltIcon fontSize="small" />} items={spb} isActive={isActive} />
           </Box>
           <Button component={Link} href="/sobre/" color="inherit" aria-current={isActive('/sobre/') ? 'page' : undefined} sx={{ display: { xs: 'none', lg: 'inline-flex' } }}>
@@ -119,6 +125,13 @@ export function AppShell({ children }: { children: ReactNode }) {
             ))}
             <ListSubheader component="p" disableSticky>Ferramentas</ListSubheader>
             {avulsas.map((t) => (
+              <ListItemButton key={t.path} component={Link} href={t.path} selected={isActive(t.path)}>
+                <ListItemIcon><ToolIcon icon={t.icon} /></ListItemIcon>
+                <ListItemText primary={t.menu} />
+              </ListItemButton>
+            ))}
+            <ListSubheader component="p" disableSticky>Reforma Tributária</ListSubheader>
+            {reforma.map((t) => (
               <ListItemButton key={t.path} component={Link} href={t.path} selected={isActive(t.path)}>
                 <ListItemIcon><ToolIcon icon={t.icon} /></ListItemIcon>
                 <ListItemText primary={t.menu} />

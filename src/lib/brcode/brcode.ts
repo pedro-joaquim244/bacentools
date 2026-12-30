@@ -4,7 +4,7 @@
 
 export const FONTE_BRCODE = {
   titulo: 'Manual de Padrões para Iniciação do Pix',
-  versao: '2.10.0',
+  versao: '2.11.0',
   url: 'https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/II_ManualdePadroesparaIniciacaodoPix.pdf',
 } as const;
 

@@ -50,7 +50,7 @@ export default function Page() {
     <>
       <PageHeader tool={tool}>
         <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
-          Conferido nos textos oficiais do BCB em {dataBR(MUDANCAS_CONFERIDAS_EM)}. Nada programado, por enquanto, para o STR e a TED: o Catálogo de Serviços do SFN segue na versão 5.13.
+          Conferido nos textos oficiais do BCB em {dataBR(MUDANCAS_CONFERIDAS_EM)}. Para o STR e a TED, o Catálogo de Serviços do SFN segue na versão 5.13; a 5.14 já tem calendário (produção em 26/06/2027), e o conteúdo sai até 25/03/2027.
         </Typography>
       </PageHeader>
 

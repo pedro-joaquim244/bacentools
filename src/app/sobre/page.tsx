@@ -58,7 +58,7 @@ export default function Page() {
 
       <Paper sx={{ p: { xs: 2, md: 4 } }} id="contato">
         <Typography variant="h2" component="h2" sx={{ mb: 2 }}>Fale comigo</Typography>
-        <LeadForm tipo="contato" origem="sobre" />
+        <LeadForm origem="sobre" />
       </Paper>
     </Stack>
   );

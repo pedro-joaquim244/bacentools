@@ -19,7 +19,7 @@ export const GRUPOS_SPB: GrupoLinks[] = [
       { titulo: 'Volume V: arquivos', descricao: 'Arquivos que trafegam na RSFN, por grupo de serviços.', url: `${CAT}/Catalogo_de_Servicos_do_SFN_Volume_V_Versao_513.pdf`, versao: '5.13', tipo: 'pdf' },
       { titulo: 'XSD das mensagens (volumes I, II e III)', descricao: 'Um esquema XML por mensagem (ex.: STR/STR0008.XSD), com o envelope BCMSG e a mensagem de erro (STR0008E).', url: `${CAT}/XSDDOCV513.zip`, versao: '5.13', tipo: 'zip' },
       { titulo: 'Planilha de alterações 5.13 × 5.12', descricao: 'O que mudou de uma versão para a outra: eventos, campos, regras e tipos.', url: `${CAT}/Alteracoes513v512.xls`, versao: '5.13', tipo: 'xls' },
-      { titulo: 'Dicionário de Domínios', descricao: 'Valores permitidos de cada campo (finalidade da TED, tipo de conta, código de devolução, situação do lançamento), com datas de ativação e desativação.', url: `${CAT}/Documentos_auxiliares/Dicionario_dominios/Dom20261218.xls`, versao: '18/12/2026', conferidoEm: '2026-12-22', tipo: 'xls' },
+      { titulo: 'Dicionário de Domínios', descricao: 'Valores permitidos de cada campo (finalidade da TED, tipo de conta, código de devolução, situação do lançamento), com datas de ativação e desativação.', url: `${CAT}/Documentos_auxiliares/Dicionario_dominios/Dom20261224.xls`, versao: '24/12/2026', conferidoEm: '2026-12-29', tipo: 'xls' },
       { titulo: 'Relação de Códigos de Erros', descricao: 'Todos os códigos de erro das mensagens (EGEN, ESTR, EPAG…), com datas de ativação e desativação.', url: `${CAT}/Documentos_auxiliares/Relacao_erros/Erros20260904.xls`, versao: '04/09/2026', tipo: 'xls' },
     ],
   },

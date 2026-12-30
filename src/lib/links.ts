@@ -28,7 +28,7 @@ export const GRUPOS: GrupoLinks[] = [
     descricao: 'As regras do arranjo Pix e os manuais que detalham cada parte. São os documentos mais consultados por PO, QA e dev.',
     links: [
       { titulo: 'Regulamento Pix (Resolução BCB nº 1/2020)', descricao: 'Texto compilado do regulamento do arranjo Pix.', url: norma('Resolução BCB', 1), tipo: 'norma' },
-      { titulo: 'Manual de Padrões para Iniciação do Pix', descricao: 'QR Code estático, dinâmico e composto, Pix Copia e Cola, API Pix e Pix Automático.', url: `${MANUAIS}/II_ManualdePadroesparaIniciacaodoPix.pdf`, versao: '2.10.0', tipo: 'pdf' },
+      { titulo: 'Manual de Padrões para Iniciação do Pix', descricao: 'QR Code estático, dinâmico e composto, Pix Copia e Cola, API Pix e Pix Automático.', url: `${MANUAIS}/II_ManualdePadroesparaIniciacaodoPix.pdf`, versao: '2.11.0', conferidoEm: '2026-12-29', tipo: 'pdf' },
       { titulo: 'Manual de Fluxos do Processo de Efetivação do Pix', descricao: 'Ordem das mensagens (pacs.008, pacs.002, pacs.004) entre pagador, SPI e recebedor.', url: `${MANUAIS}/III_ManualdeFluxosdoProcessodeEfetivacaodoPix.pdf`, versao: '2.1', tipo: 'pdf' },
       { titulo: 'Requisitos Mínimos para a Experiência do Usuário', descricao: 'O que o app precisa mostrar e permitir em cada jornada do Pix.', url: `${MANUAIS}/IV_RequisitosMinimosparaExperienciadoUsuario.pdf`, versao: '7.3', tipo: 'pdf' },
       { titulo: 'Manual de Tempos do Pix', descricao: 'Prazos máximos de cada etapa (40 segundos, 45 minutos) e quem responde por eles.', url: `${MANUAIS}/IX_ManualdeTemposdoPix.pdf`, versao: '7.0', tipo: 'pdf' },

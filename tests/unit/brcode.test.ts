@@ -11,7 +11,7 @@ function montar(pares: [string, string][]): string {
 }
 const conta = (...sub: [string, string][]) => sub.map(([id, v]) => `${id}${String(v.length).padStart(2, '0')}${v}`).join('');
 
-describe('BR Code: exemplos oficiais do Manual de Padrões para Iniciação do Pix 2.10.0', () => {
+describe('BR Code: exemplos oficiais do Manual de Padrões para Iniciação do Pix 2.11.0', () => {
   it('estático (seção 2.6.3): chave aleatória, sem valor, txid "***", CRC 1D3D', () => {
     const r = decodificarBrCode(EXEMPLOS.estatico);
     expect(r.valido).toBe(true);

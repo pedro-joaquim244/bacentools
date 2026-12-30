@@ -1,5 +1,5 @@
 // Split payment da Reforma Tributária (LC 214/2025): cálculo do valor segregado e conferência do bloco <Tax>
-// das mensagens do SPI. Fontes: Manual de Operações do Split Payment 1.0.1 (CGIBS, seções 5.1 a 5.3 e 7.1)
+// das mensagens do SPI. Fontes: Manual de Operações do Split Payment 1.1.0 (CGIBS, seções 5.1 a 5.3 e 7.1)
 // e Catálogo de Mensagens do SPI 5.13.2 (pacs.008.spi.1.16 e pain.013.spi.2.2). Pesquisa em docs/pesquisa/split-payment.md.
 import { cnpjValido } from '@/lib/cnpj';
 
@@ -53,7 +53,7 @@ export interface CalculoSegregado {
 }
 
 /**
- * R = mín((Vp / Vt) × C ; C ; A), truncado no centavo (Manual de Operações 1.0.1, seção 5.2).
+ * R = mín((Vp / Vt) × C ; C ; A), truncado no centavo (Manual de Operações 1.1.0, seção 5.2).
  * Sem o Em Aberto, o termo A sai da operação de mínimo. Valores em centavos.
  */
 const MIL = BigInt(1000);

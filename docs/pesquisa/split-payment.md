@@ -1,5 +1,7 @@
 # Split payment da Reforma Tributária: pesquisa nas fontes oficiais
 
+> **Atualização de 29/12/2026:** o Ato Técnico Conjunto RFB/CGIBS nº 17 (17/12/2026) aprovou o Guia Introdutório 1.0.0, o Manual de Integração e a OpenAPI 1.2.0 e os Manuais de Operações, Segurança e Tempos 1.1.0 (https://www.cgibs.gov.br/split-payment). Repasse em D+1 (TES0038 e STR0053), regras de devolução (seções 9.3 e 9.4) e apêndice do Open Finance; a fórmula da seção 5.2 não mudou e segue sem data de início. A API Pix saiu na versão final 2.11.0 (IN BCB nº 798), com prazo 01/02/2027. O texto abaixo é o de 08/12.
+
 Gerado em 2026-12-08. Base para a futura seção "Split payment" do BacenTools.
 
 **Resumo:** o split payment separa a CBS e o IBS do valor de um pagamento entre empresas, no momento da liquidação, e manda esses tributos direto para o governo. As mensagens do SPI (Pix) e as de TED (STR e PAG) **já têm os campos** em produção. O que ainda não tem data oficial é a entrada em operação da Plataforma Pública da Receita Federal e do CGIBS, e a API Pix ainda está em versão candidata.

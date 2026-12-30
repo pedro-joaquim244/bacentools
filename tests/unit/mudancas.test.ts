@@ -15,11 +15,16 @@ describe('mudanças programadas', () => {
     expect([...datas].sort()).toEqual(datas);
     for (const m of MUDANCAS.filter((x) => !x.vigencia)) expect(m.situacao).toBe('consulta');
   });
-  it('datas oficiais: 01/02/2027 (Res. 587 e Fluxos 2.2), 01/03/2027 (UX 7.4) e 01/07/2027 (Res. 603)', () => {
+  it('datas oficiais das normas, comunicados e manuais', () => {
     const data = (id: string) => MUDANCAS.find((m) => m.id === id)?.vigencia;
-    expect(data('cobranca-hibrida')).toBe('2027-02-01');
+    expect(data('certificados-bcb-spi-dict')).toBe('2027-01-08'); // Comunicado 46.408
+    expect(data('cobranca-hibrida')).toBe('2027-02-01'); // Res. 587 e Fluxos 2.2
+    expect(data('padroes-2-11-0')).toBe('2027-02-01'); // IN 798
     expect(data('ux-7-4')).toBe('2027-03-01');
-    expect(data('credito-na-iniciacao')).toBe('2027-07-01');
+    expect(data('limites-periodo-noturno')).toBe('2027-03-01'); // Res. 639
+    expect(data('catalogo-sfn-5-14')).toBe('2027-06-26'); // Comunicado 46.472
+    expect(data('credito-na-iniciacao')).toBe('2027-07-01'); // Res. 603
+    expect(data('ux-8-0')).toBe('2027-07-01'); // IN 801
   });
   it('recentes da mais nova para a mais antiga', () => {
     const datas = RECENTES.map((m) => m.vigencia!);
@@ -30,8 +35,9 @@ describe('mudanças programadas', () => {
 describe('destaque da página inicial', () => {
   it('as próximas datas agrupam as mudanças do mesmo dia, em ordem', () => {
     const d = proximasDatas(3);
-    expect(d.map((x) => x.vigencia)).toEqual(['2027-02-01', '2027-03-01', '2027-07-01']);
-    expect(d[0].mudancas.map((m) => m.id)).toEqual(['cobranca-hibrida', 'marcacao-fraude-comunicacao']);
+    expect(d.map((x) => x.vigencia)).toEqual(['2027-01-08', '2027-02-01', '2027-03-01']);
+    expect(d[0].mudancas.map((m) => m.id)).toEqual(['certificados-bcb-spi-dict']);
+    expect(d[1].mudancas.map((m) => m.id)).toEqual(['padroes-2-11-0', 'cobranca-hibrida', 'marcacao-fraude-comunicacao']);
     expect(proximasDatas(1)).toHaveLength(1);
   });
 });

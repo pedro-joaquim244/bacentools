@@ -1,8 +1,9 @@
 // Mudanças de regras do Pix e do SPB já publicadas pelo BCB, com a data em que passam a valer.
-// Conferido em 08/12/2026 nos textos das normas (API de normativos do site do BCB) e nos PDFs dos manuais
-// (versões vigentes e pasta "versoes_futuras"). Cada item cita só o que está escrito na fonte.
+// Conferido em 29/12/2026 nos textos das normas (API de normativos do site do BCB) e nos PDFs dos manuais
+// (versões vigentes e pasta "versoes_futuras"), nos comunicados e nos informes do SPI e do STR.
+// Cada item cita só o que está escrito na fonte.
 
-export const MUDANCAS_CONFERIDAS_EM = '2026-12-08';
+export const MUDANCAS_CONFERIDAS_EM = '2026-12-29';
 
 export interface FonteMudanca { titulo: string; url: string }
 
@@ -28,9 +29,51 @@ export interface Mudanca {
 const BCB = 'https://www.bcb.gov.br';
 const norma = (tipo: 'Resolução BCB' | 'Instrução Normativa BCB', numero: number) =>
   `${BCB}/estabilidadefinanceira/exibenormativo?tipo=${encodeURIComponent(tipo)}&numero=${numero}`;
-const FUTURAS = `${BCB}/content/estabilidadefinanceira/pix/Regulamento_Pix/versoes_futuras`;
+const comunicado = (numero: number) => `${BCB}/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=${numero}`;
+const MANUAIS = `${BCB}/content/estabilidadefinanceira/pix/Regulamento_Pix`;
+const FUTURAS = `${MANUAIS}/versoes_futuras`;
 
 export const MUDANCAS: Mudanca[] = [
+  {
+    id: 'certificados-bcb-spi-dict',
+    vigencia: '2027-01-08',
+    situacao: 'programada',
+    area: 'Pix',
+    titulo: 'Certificados digitais novos do BCB no SPI/ICOM, no DICT e no ARQ',
+    resumo: 'O Banco Central troca os certificados de canal e de assinatura usados no SPI, no DICT e no ARQ. Em produção, os participantes precisam ativar os novos até 08/01/2027, às 23h59.',
+    itens: [
+      'Produção: certificados P516 (canal) e P517 (assinatura), que afetam dict.pi.rsfn.net.br, icom.pi.rsfn.net.br, icom-sec.pi.rsfn.net.br e arq.pi.rsfn.net.br e a assinatura das mensagens e respostas do BCB na ICOM e no DICT.',
+      'Na janela de troca, algumas mensagens podem vir assinadas com o P517 e outras com o P515, e alguns endpoints podem usar o P516 e outros o P514: aceite os certificados novos e os anteriores, que continuam válidos.',
+      'Homologação: certificados T518 (canal) e T519 (assinatura), com ativação até 14/12/2026 às 9h e troca entre 14/12 e 15/12/2026.',
+      'Os certificados estão em rsfn.net.br, com acesso só para instituições participantes da RSFN.',
+    ],
+    paraQuem: 'Participantes diretos do SPI e quem acessa o DICT pela RSFN: times de infraestrutura, mensageria e QA.',
+    emAberto: 'O comunicado escreve a janela de troca em produção como "0:00 do dia 09/01/2026" a "23:59 do dia 10/01/26"; pela sequência do texto (ativação até 08/01/2027), são 09 e 10/01/2027.',
+    fontes: [{ titulo: 'Comunicado nº 46.408, de 1º/12/2026', url: comunicado(46408) }],
+  },
+  {
+    id: 'padroes-2-11-0',
+    vigencia: '2027-02-01',
+    situacao: 'programada',
+    area: 'Pix',
+    titulo: 'Manual de Padrões para Iniciação do Pix 2.11.0 (API Pix)',
+    resumo: 'Versão final publicada em 18/12/2026: novos status e webhooks das cobranças, cobrança híbrida e split tributário na API Pix, com implementação obrigatória até 01/02/2027.',
+    itens: [
+      'Cobranças imediatas e com vencimento: estruturas "tributo" e "valor líquido estimado" no payload JSON (seções 2.7.1.1 e 2.7.1.2) e atributo "tributo" na cobR do Pix Automático (Anexo IV, seção 2.3.10).',
+      'Novos estados finais da cobrança com vencimento e novos webhooks de cobranças (Anexo I, seções 5.1, 5.4, 6.5.7 e 6.5.8), com notificação por webhook quando a cobrança recebe o pagamento (Anexo I, seção 6.2.2).',
+      'Situação da cobrança concluída pelo Pix ou por outro arranjo (seção 2.7.3).',
+      'Split tributário: informações na pain.013 (Anexo V, seção 3.4) e novo Anexo VII, com o bloco "tributo" da pacs.008 e da pain.013 (na pacs.008, docFiscal obrigatório e dois registros, IBSSPLIT e CBSSPLIT, com categoria INF).',
+      'Tabela de códigos de erro da pain.014 ajustada, com os impactos na cobR e na tentativa (Anexo IV, seção 3.3.5).',
+      'Anexo VIII (prazos): 01/02/2027 para os novos status da cobrança com vencimento (cobrança híbrida) e para o split tributário.',
+      'O BR Code (QR Code e Copia e Cola) não muda: os exemplos oficiais das seções 2.6.3 e 2.7.2 são os mesmos.',
+    ],
+    paraQuem: 'PSPs recebedores que expõem a API Pix, emissores de QR Code dinâmico e de cobranças do Pix Automático, e times de QA dessas integrações.',
+    fontes: [
+      { titulo: 'Instrução Normativa BCB nº 798/2026', url: norma('Instrução Normativa BCB', 798) },
+      { titulo: 'Manual de Padrões para Iniciação do Pix 2.11.0', url: `${MANUAIS}/II_ManualdePadroesparaIniciacaodoPix.pdf` },
+    ],
+    ferramenta: { titulo: 'Split payment: calculadora e validador do XML', href: '/split-payment/' },
+  },
   {
     id: 'cobranca-hibrida',
     vigencia: '2027-02-01',
@@ -44,7 +87,7 @@ export const MUDANCAS: Mudanca[] = [
       'Art. 39, inciso IV (novo): o PSP do recebedor rejeita a ordem do Pix Automático que não bate com os parâmetros da cobrança, exceto quando iniciada por serviço de iniciação de pagamento.',
       'Art. 39, inciso V (novo): o PSP do recebedor rejeita o Pix quando a cobrança híbrida já foi paga pelo boleto ou o boleto dinâmico já foi vinculado a ativo financeiro.',
       'Art. 41-A, § 3º: se o Pix Cobrança for liquidado com a obrigação já paga pelo boleto, o PSP do recebedor devolve o valor inteiro ao pagador, com recursos próprios, em até 24 horas.',
-      'Manual de Padrões (Anexo VIII da versão 2.11.0-rc1): novos status da cobrança com vencimento para a cobrança híbrida, com o mesmo prazo.',
+      'Manual de Padrões 2.11.0 (Anexo VIII): novos status da cobrança com vencimento para a cobrança híbrida, com o mesmo prazo.',
       'Manual de Fluxos 2.2: sai do texto a referência ao Pix Agendado recorrente.',
     ],
     paraQuem: 'PSPs que emitem boleto e oferecem Pix Cobrança com vencimento; PSPs recebedores do Pix Automático; times de QA dos fluxos de rejeição e devolução.',
@@ -52,7 +95,7 @@ export const MUDANCAS: Mudanca[] = [
     fontes: [
       { titulo: 'Resolução BCB nº 587/2026', url: norma('Resolução BCB', 587) },
       { titulo: 'Manual de Fluxos do Processo de Efetivação do Pix 2.2 (IN BCB nº 777/2026)', url: `${FUTURAS}/III_ManualdeFluxosdoProcessodeEfetivacaodoPix-versao2-2.pdf` },
-      { titulo: 'Manual de Padrões para Iniciação do Pix 2.11.0-rc1, Anexo VIII', url: `${FUTURAS}/II_ManualdePadroesparaIniciacaodoPix-versao2-11-rc.pdf` },
+      { titulo: 'Manual de Padrões para Iniciação do Pix 2.11.0 (IN BCB nº 798/2026)', url: norma('Instrução Normativa BCB', 798) },
     ],
   },
   {
@@ -89,6 +132,23 @@ export const MUDANCAS: Mudanca[] = [
     fontes: [{ titulo: 'Requisitos Mínimos para a Experiência do Usuário 7.4 (IN BCB nº 774/2026)', url: `${FUTURAS}/IV_RequisitosMinimosparaExperienciadoUsuario-versao7-4.pdf` }],
   },
   {
+    id: 'limites-periodo-noturno',
+    vigencia: '2027-03-01',
+    situacao: 'programada',
+    area: 'Pix',
+    titulo: 'Limite para usar o dinheiro recebido à noite, no fim de semana e no feriado',
+    resumo: 'Recursos recebidos nesses períodos só podem ser usados até o dia útil seguinte dentro de um limite: R$ 7.000 para pessoa natural e R$ 30.000 para pessoa jurídica. Vale para qualquer transação de pagamento, não só o Pix.',
+    itens: [
+      'Art. 2º-C da Res. BCB nº 142/2021: acima de R$ 7.000 (pessoas naturais, inclusive empresários individuais) ou de R$ 30.000 (pessoas jurídicas não autorizadas pelo BCB), o valor recebido no período só pode ser usado no dia útil seguinte.',
+      'Períodos de referência: noturno das 20h às 6h, fim de semana do sábado 0h ao domingo 24h, e feriados o dia inteiro. Diligência reforçada nas duas horas antes e depois de cada período.',
+      'Conta só o que foi creditado no período; o saldo anterior e o limite de crédito pré-aprovado (cheque especial, conta garantida) não entram. Pagamentos agendados executados no período também contam, e o valor é acumulado para impedir fracionamento.',
+      'Limite maior só a pedido do cliente, depois de avaliar o risco, com consulta obrigatória ao DICT e ao sistema de compartilhamento de indícios de fraude (Res. Conjunta nº 6/2023), registro da decisão e revisão no mínimo anual.',
+      'Entre 01/01/2027 e 28/02/2027, as instituições informam os limites aos clientes e permitem a adoção antecipada. A partir de 01/03/2027, os limites são obrigatórios.',
+    ],
+    paraQuem: 'Instituições financeiras e de pagamento: times de antifraude, de limites e de QA dos fluxos de Pix, TED e demais pagamentos.',
+    fontes: [{ titulo: 'Resolução BCB nº 639/2026', url: norma('Resolução BCB', 639) }],
+  },
+  {
     id: 'credito-na-iniciacao',
     vigencia: '2027-07-01',
     situacao: 'programada',
@@ -123,25 +183,69 @@ export const MUDANCAS: Mudanca[] = [
     fontes: [{ titulo: 'Resolução BCB nº 587/2026', url: norma('Resolução BCB', 587) }],
   },
   {
+    id: 'ux-8-0',
+    vigencia: '2027-07-01',
+    situacao: 'programada',
+    area: 'Pix',
+    titulo: 'Requisitos Mínimos para a Experiência do Usuário 8.0',
+    resumo: 'Telas da oferta de crédito no Pix, regras para a conta-salário e avisos da cobrança híbrida. Substitui a versão 7.4 a partir de 01/07/2027.',
+    itens: [
+      'Novo capítulo 17: requisitos de experiência para oferecer e contratar crédito durante a iniciação do Pix.',
+      'Conta-salário: quais obrigações gerais, de extrato, de devolução, de limites, do Pix Automático (sem as jornadas 3 e 4 e com leitura de QR Code só no menu específico), do autoatendimento do MED e de acessibilidade se aplicam.',
+      'Pix com dados da conta digitados à mão: proibido oferecer campo para o pagador preencher o nome do recebedor (cap. 4, item 01).',
+      'Cobrança híbrida: avisar quando o QR Code dinâmico não puder ser pago por Pix porque o boleto já foi pago ou vinculado a ativo financeiro (cap. 7, item 09 novo), explicar na notificação de devolução que o boleto já tinha sido pago (cap. 9, item 15) e notificar o Pix Agendado não efetivado pelo mesmo motivo (cap. 12).',
+      'Itens renumerados nos capítulos afetados: citações a "req. nº" da versão 7.4 podem mudar.',
+    ],
+    paraQuem: 'Times de produto, UX e QA dos aplicativos que oferecem Pix, principalmente os que vão oferecer crédito no Pix ou atendem conta-salário.',
+    fontes: [
+      { titulo: 'Instrução Normativa BCB nº 801/2026', url: norma('Instrução Normativa BCB', 801) },
+      { titulo: 'Requisitos Mínimos para a Experiência do Usuário 8.0', url: `${FUTURAS}/IV_RequisitosMinimosparaExperienciadoUsuario-versao8-0.pdf` },
+    ],
+  },
+  {
+    id: 'catalogo-sfn-5-14',
+    vigencia: '2027-06-26',
+    situacao: 'programada',
+    area: 'SPB',
+    titulo: 'Catálogo de Serviços do SFN 5.14: calendário',
+    resumo: 'O BCB já marcou as datas da próxima versão do Catálogo (STR, TED, SPI e demais grupos). O conteúdo sai até 25/03/2027.',
+    itens: [
+      'Publicação dos documentos da versão 5.14 até 25/03/2027. Pedidos de mudança (DRN) dos serviços autorregulados até 05/02/2027.',
+      'Mensageria SPB e MES (inclui o STR e a TED): homologação a partir de 14/06/2027 às 9h e produção em 26/06/2027 às 9h.',
+      'Câmbio (grupos CAM e BMC): homologação a partir de 10/05/2027 e produção em 22/05/2027, às 9h.',
+      'SPI, ciclo de liquidação (pacs.008, pacs.004 e pacs.002): em homologação, versões 5.13 e 5.14 juntas a partir de 14/06/2027 às 9h e só a 5.14 a partir de 15/06/2027 às 9h. Em produção, as duas juntas a partir de 27/06/2027 à 0h e só a 5.14 a partir das 12h do mesmo dia.',
+      'SPI, demais mensagens: só a 5.14 a partir de 14/06/2027 às 9h em homologação e de 27/06/2027 à 0h em produção.',
+      'Na convivência das versões, o participante precisa receber as duas e pode enviar em qualquer uma, conforme a sua estratégia.',
+      'Dicionário de Domínios e Relação de Códigos de Erros seguem as datas de ativação e desativação de cada item.',
+    ],
+    paraQuem: 'Participantes do STR, do SPI e da RSFN: times de mensageria, integração e QA.',
+    emAberto: 'O que muda nas mensagens só será conhecido com a publicação da versão 5.14 (até 25/03/2027).',
+    fontes: [
+      { titulo: 'Comunicado nº 46.472, de 10/12/2026', url: comunicado(46472) },
+      { titulo: 'Informe SPI 020/2026', url: `${BCB}/content/estabilidadefinanceira/informesspi/InformeSPI-020-2026.pdf` },
+    ],
+  },
+  {
     id: 'split-tributario',
     ferramenta: { titulo: 'Split payment: calculadora e validador do XML', href: '/split-payment/' },
     situacao: 'consulta',
     area: 'Pix',
     titulo: 'Split payment (Reforma Tributária) no Pix, na TED e no boleto',
-    resumo: 'A CBS e o IBS separados automaticamente na liquidação, entre empresas e de forma facultativa. Os campos já estão nas mensagens do SPI e do STR; a data de início ainda não foi oficializada.',
+    resumo: 'A CBS e o IBS separados automaticamente na liquidação, entre empresas e de forma facultativa. Os campos já estão nas mensagens do SPI e do STR, e a API Pix tem prazo (01/02/2027); a data de início da operação ainda não foi oficializada.',
     itens: [
       'Catálogo do SPI: o bloco "tributo" (documento fiscal e um registro para CBSSPLIT e outro para IBSSPLIT) entrou na pacs.008 e no camt.054 na versão 5.12.1 (produção em 28/06/2026) e está na pain.013 da versão 5.13.2.',
       'TED: grupo Split (VlrCBS, VlrIBS e CodDocFis) na STR0008 e na PAG0108 do Catálogo de Serviços do SFN 5.13.',
-      'Manual de Operações do Split Payment 1.0.1 (Receita Federal e CGIBS): fase 1 "B2B Opcional", com o modelo Inteligente (Pix estático, TED e TEF, o pagador informa) e o Super Inteligente (Pix dinâmico, Pix Automático e boleto, o recebedor informa e a Plataforma Pública pode corrigir).',
+      'Manual de Operações do Split Payment 1.1.0 (Receita Federal e CGIBS, aprovado pelo Ato Técnico Conjunto nº 17/2026): fase 1 "B2B Opcional", com o modelo Inteligente (Pix estático, TED e TEF, o pagador informa) e o Super Inteligente (Pix dinâmico, Pix Automático e boleto, o recebedor informa e a Plataforma Pública pode corrigir).',
+      'Novo na 1.1.0: repasse ao governo em D+1, contado do envio do Informe de Segregação, pelos eventos TES0038 (CBS) e STR0053 (IBS), e regras para devolução antes e depois desse informe.',
       'Adesão facultativa para quem paga ou cobra, mas adequação obrigatória para todo PSP dos arranjos da fase 1.',
-      'API Pix (Manual de Padrões 2.11.0-rc1): estruturas "tributo" e "valor líquido estimado" nas cobranças, com prazo "a definir".',
+      'API Pix (Manual de Padrões 2.11.0, IN BCB nº 798/2026): estruturas "tributo" e "valor líquido estimado" nas cobranças e o novo Anexo VII sobre o split tributário, com prazo de implementação em 01/02/2027 (Anexo VIII).',
     ],
     paraQuem: 'PSPs pagadores e recebedores do Pix e da TED, emissores de QR Code dinâmico, boleto e Pix Automático, e times de QA desses fluxos.',
     emAberto: 'Não encontramos ato conjunto da Receita Federal e do CGIBS com a data de início da operação. Datas mês a mês que circulam na imprensa são de planejamento, não de norma.',
     fontes: [
-      { titulo: 'Split Payment: Manual de Operações 1.0.1 (CGIBS)', url: 'https://www.cgibs.gov.br/upload/arquivos/202609/24101007-split-payment-manual-de-operacoes-v1-0-1.pdf' },
+      { titulo: 'Split Payment: manuais (página do CGIBS)', url: 'https://www.cgibs.gov.br/split-payment' },
       { titulo: 'Catálogo de Mensagens do SPI 5.13.2', url: `${BCB}/content/estabilidadefinanceira/cedsfn/Catalogos/spi.5.13.2.zip` },
-      { titulo: 'Manual de Padrões para Iniciação do Pix 2.11.0-rc1, Anexo VII', url: `${FUTURAS}/II_ManualdePadroesparaIniciacaodoPix-versao2-11-rc.pdf` },
+      { titulo: 'Manual de Padrões para Iniciação do Pix 2.11.0, Anexos VII e VIII', url: `${MANUAIS}/II_ManualdePadroesparaIniciacaodoPix.pdf` },
     ],
   },
   {

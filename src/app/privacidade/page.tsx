@@ -33,8 +33,8 @@ export default function Page() {
       </Typography>
       <Typography component="h2" variant="h2" sx={{ mt: 3, mb: 1 }}>Dados que você nos envia</Typography>
       <Typography sx={{ mb: 2 }}>
-        Se você se inscrever para receber novidades ou pedir contato, guardamos o que você informar (nome, e-mail, perfil, mensagem) no
-        Firebase, em servidores no Brasil (região de São Paulo), só para responder e mandar as novidades que você pediu. Os dados não são
+        Se você pedir contato, ou se inscreveu para receber novidades por e-mail (cadastro encerrado em dezembro de 2026), guardamos o que você informar (nome, e-mail, perfil, mensagem) no
+        Firebase, em servidores no Brasil (região de São Paulo), só para responder ou avisar das novidades que você pediu. Os dados não são
         compartilhados com ninguém. Você pode pedir a exclusão a qualquer momento pelo formulário da página{' '}
         <Link href="/sobre/#contato">Sobre</Link>, e ela é feita em até 15 dias.
       </Typography>
